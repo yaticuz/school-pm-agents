@@ -1,0 +1,65 @@
+window.PM = window.PM || {};
+
+(() => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  /* Only the memory keys an agent declares in `reads` are passed to it. */
+  function buildMessages(agent, memory) {
+    const context = {};
+    agent.reads.forEach(k => { if (memory[k] !== undefined) context[k] = memory[k]; });
+    return [
+      { role: 'system', content: agent.system },
+      { role: 'user', content: 'Входные данные (JSON):\n' + JSON.stringify(context, null, 2) },
+    ];
+  }
+
+  function extractJson(text) {
+    const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+    const body = fenced ? fenced[1] : text;
+    const start = body.indexOf('{');
+    const end = body.lastIndexOf('}');
+    if (start < 0 || end < start) throw new Error('Модель не вернула JSON');
+    return JSON.parse(body.slice(start, end + 1));
+  }
+
+  async function callLive(messages, s) {
+    const url = s.baseUrl.replace(/\/+$/, '') + '/chat/completions';
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.apiKey },
+      body: JSON.stringify({
+        model: s.model,
+        temperature: Number(s.temperature) || 0.3,
+        response_format: { type: 'json_object' },
+        messages,
+      }),
+    });
+    if (!res.ok) throw new Error(`API ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    const data = await res.json();
+    return data.choices?.[0]?.message?.content || '';
+  }
+
+  /* Returns { messages, raw, output, ms } — everything the "under the hood" panel shows. */
+  PM.runAgent = async function (agent, memory, settings) {
+    const messages = buildMessages(agent, memory);
+    const t0 = performance.now();
+    let raw;
+    if (settings.mode === 'live') {
+      if (!settings.apiKey) throw new Error('Не указан API-ключ (Настройки → Live)');
+      raw = await callLive(messages, settings);
+    } else {
+      await sleep(600 + Math.random() * 700);
+      raw = JSON.stringify(PM.mock.run(agent, memory.brief, memory), null, 2);
+    }
+    const output = extractJson(raw);
+    return { messages, raw, output, ms: Math.round(performance.now() - t0) };
+  };
+
+  PM.testConnection = async function (settings) {
+    const raw = await callLive([
+      { role: 'system', content: 'Ответь JSON {"ok":true,"hello":"<приветствие на русском>"}' },
+      { role: 'user', content: 'ping' },
+    ], settings);
+    return extractJson(raw);
+  };
+})();
