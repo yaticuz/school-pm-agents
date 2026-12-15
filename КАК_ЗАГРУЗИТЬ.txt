@@ -1,0 +1,14 @@
+Обновление GitHub Pages (school-pm-agents)
+
+1. Откройте https://github.com/yaticuz/school-pm-agents
+2. Add file → Upload files
+3. Перетащите ВСЕ файлы из этой папки github-upload
+   (index.html, style.css, agents.js, mock.js, llm.js, render.js, app.js)
+4. Commit changes
+5. Через 1–2 минуты: https://yaticuz.github.io/school-pm-agents/
+6. На телефоне обновите без кэша.
+
+Что нового:
+- кейсы предпринимателей + AI-этикетки
+- Финансовый аналитик (себестоимость, рынок, ФОТ, бюджет)
+- мобильная навигация / кликер
