@@ -1,0 +1,14 @@
+Обновление GitHub Pages — мобилка + светлая тема
+
+1. https://github.com/yaticuz/school-pm-agents
+2. Add file → Upload files
+3. Перетащи из этой папки:
+   index.html, style.css, agents.js, mock.js, llm.js, render.js, app.js
+4. Commit changes
+5. Через 1–2 мин: https://yaticuz.github.io/school-pm-agents/
+6. На телефоне — жёсткое обновление без кэша
+
+Новое:
+- светлая палитра (белый / mint / blue)
+- блок цепочки на главной не растягивается
+- на телефоне шаги агентов сеткой 2×N
