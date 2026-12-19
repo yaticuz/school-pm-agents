@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Школьный проектный офис — AI-агенты для управления проектами</title>
+<meta name="description" content="Интерактивная демонстрация: как AI-агенты помогают школе управлять проектами — SMART, стейкхолдеры, диаграмма Ганта, риски.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏫</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+
+<header>
+  <div class="logo" id="homeLogo" title="На главную"><span>🏫</span> <span data-i18n="logo">Школьный проектный офис</span></div>
+  <nav>
+    <button type="button" data-tab="learn" class="active" data-i18n="tabLearn">Как устроен агент</button>
+    <button type="button" data-tab="office" data-i18n="tabOffice">Проектный офис</button>
+    <button type="button" data-tab="builder" data-i18n="tabBuilder">Конструктор агентов</button>
+    <button type="button" data-tab="settings" data-i18n="tabSettings">Настройки</button>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" id="langRu" class="lang-btn on">RU</button>
+    <button type="button" id="langUz" class="lang-btn">UZ</button>
+  </div>
+  <button type="button" class="mode-badge" id="modeBadge" title="Переключить в Настройках" data-i18n="demoMode">Демо-режим</button>
+</header>
+<button type="button" id="mobileBack" class="mobile-back" hidden data-i18n="back">← Назад</button>
+
+<main>
+  <!-- ===================== LEARN ===================== -->
+  <section class="tab active" id="tab-learn">
+    <div class="hero">
+      <div>
+        <div class="kicker" data-i18n="kicker">AI-агенты × проектное управление</div>
+        <h1 data-i18n="heroTitle">Команда AI-помощников для реального проекта</h1>
+        <p data-i18n-html="heroText">Агенты работают как маленький проектный офис: SMART-цель, карта стейкхолдеров, Гант, <b>бюджет (ФОТ, расходы, закупки)</b>, риски и устав. В примерах — живые кейсы предпринимателей и спецпроект с AI-этикетками. Каждый шаг прозрачен.</p>
+        <div class="cta">
+          <button class="btn" data-goto="office" data-i18n="tryDemo">▶ Попробовать на примере</button>
+          <button class="btn ghost" data-goto="builder" data-i18n="createAgent">Создать своего агента</button>
+        </div>
+      </div>
+      <div class="card flow" id="flow"></div>
+    </div>
+
+    <h2 class="section-title" data-i18n="anatomy">Анатомия агента: 6 частей</h2>
+    <div class="anatomy">
+      <div class="parts" id="parts"></div>
+      <div class="card pad part-detail" id="partDetail"></div>
+    </div>
+  </section>
+
+  <!-- ===================== OFFICE ===================== -->
+  <section class="tab" id="tab-office">
+    <div class="office">
+      <div class="side">
+        <div class="card pad">
+          <div class="kicker" data-i18n="step1">Шаг 1 · Бриф проекта</div>
+          <label for="preset" data-i18n="preset">Пример</label>
+          <select id="preset"></select>
+          <label for="f-title" data-i18n="title">Название</label>
+          <input type="text" id="f-title">
+          <label for="f-idea" data-i18n="idea">Идея (своими словами)</label>
+          <textarea id="f-idea" rows="3"></textarea>
+          <div class="row">
+            <div><label for="f-audience" data-i18n="audience">Для кого</label><input type="text" id="f-audience"></div>
+            <div><label for="f-count" data-i18n="count">Сколько человек</label><input type="number" id="f-count" min="1"></div>
+          </div>
+          <div class="row">
+            <div><label for="f-weeks" data-i18n="weeks">Срок, недель</label><input type="number" id="f-weeks" min="3" max="20"></div>
+            <div><label for="f-budget" data-i18n="budget">Бюджет</label><input type="text" id="f-budget" data-i18n-placeholder="budgetPh" placeholder="не указан"></div>
+          </div>
+          <label for="f-team" data-i18n="team">Команда (через запятую)</label>
+          <textarea id="f-team" rows="2"></textarea>
+        </div>
+
+        <div class="card pad">
+          <div class="kicker" data-i18n="step2">Шаг 2 · Цепочка агентов</div>
+          <div class="pipeline" id="pipeline"></div>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <button class="btn" id="runAll" style="flex:1" data-i18n="runAll">▶ Запустить цепочку</button>
+            <button class="btn ghost" id="clearAll" data-i18n-title="clearAll" title="Очистить результаты">↺</button>
+          </div>
+          <button class="btn ghost sm" id="openHood" style="margin-top:10px;width:100%" data-i18n="openHood">🔍 Под капотом: промпты и JSON</button>
+          <button class="btn" id="downloadPdfSide" style="margin-top:10px;width:100%" disabled data-i18n="downloadPdf">⬇ Скачать PDF</button>
+        </div>
+      </div>
+
+      <div class="outputs" id="outputs">
+        <div class="card empty" id="emptyState">
+          <div class="big">🧭</div>
+          <h2 data-i18n="emptyTitle">Выберите пример и запустите цепочку</h2>
+          <p data-i18n="emptyText">Агенты по очереди прочитают бриф и результаты друг друга. В демо-режиме всё работает без интернета и ключей.</p>
+        </div>
+        <div class="card report-card hidden" id="reportCard">
+          <div class="report-bar">
+            <div>
+              <div class="kicker" data-i18n="reportKicker">Итоговый документ</div>
+              <h3 data-i18n="reportTitle">Проектный отчёт по этапам</h3>
+              <p class="muted" data-i18n="reportLive">Пока агенты работают, здесь онлайн видно SMART, Гант, риски и остальные шаги. В конце скачайте PDF одним нажатием.</p>
+            </div>
+            <button class="btn" id="downloadPdf" disabled data-i18n="downloadPdf">⬇ Скачать PDF</button>
+          </div>
+          <div id="reportDoc"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BUILDER ===================== -->
+  <section class="tab" id="tab-builder">
+    <div class="builder">
+      <div>
+        <div class="card pad">
+          <div class="kicker" data-i18n="agents">Агенты</div>
+          <div class="agent-list" id="agentList" style="margin-top:12px"></div>
+          <button class="btn navy" id="newAgent" style="width:100%;margin-top:12px" data-i18n="newAgent">+ Новый агент</button>
+          <div class="hint" style="margin-top:14px" data-i18n="orTemplate">Или начните с шаблона:</div>
+          <div class="templates" id="templates"></div>
+        </div>
+      </div>
+      <div class="card pad">
+        <div class="kicker" id="edKicker" data-i18n="editor">Редактор агента</div>
+        <div class="row" style="grid-template-columns:90px 1fr">
+          <div><label for="e-emoji" data-i18n="emoji">Иконка</label><input type="text" id="e-emoji" maxlength="4"></div>
+          <div><label for="e-name" data-i18n="agentName">Имя агента</label><input type="text" id="e-name"></div>
+        </div>
+        <label for="e-tagline" data-i18n="tagline">Что делает (одной фразой)</label>
+        <input type="text" id="e-tagline">
+        <label data-i18n="reads">Что агент читает из общей памяти</label>
+        <div class="checks" id="e-reads"></div>
+        <div class="hint" data-i18n="readsHint">Агент видит только отмеченное. Меньше контекста — меньше галлюцинаций и дешевле.</div>
+        <label for="e-system" data-i18n="system">Инструкции (system prompt)</label>
+        <textarea class="code" id="e-system"></textarea>
+        <div class="hint" data-i18n="systemHint">Хороший промпт = роль + задача + правила + точный формат ответа (JSON). Для свободного текста попросите {"markdown":"..."}.</div>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn" id="saveAgent" data-i18n="saveAgent">💾 Сохранить</button>
+          <button class="btn ghost" id="previewAgent" data-i18n="previewAgent">👁 Что увидит модель</button>
+          <button class="btn ghost" id="resetAgent" data-i18n="resetAgent">↺ Вернуть исходный промпт</button>
+          <button class="btn ghost" id="deleteAgent" style="color:var(--terra)" data-i18n="deleteAgent">Удалить</button>
+        </div>
+        <div id="preview" style="margin-top:16px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SETTINGS ===================== -->
+  <section class="tab" id="tab-settings">
+    <div class="settings">
+      <h2 data-i18n="settingsTitle">Режим работы</h2>
+      <div class="radio-cards" style="margin-top:14px">
+        <label><input type="radio" name="mode" value="demo"><span data-i18n-html="demoCard"><b>🧪 Демо</b>Без ключей и интернета. Ответы генерирует встроенный движок по правилам — идеально для показа на тренинге.</span></label>
+        <label><input type="radio" name="mode" value="live"><span data-i18n-html="liveCard"><b>⚡ Live LLM</b>Агенты обращаются к настоящей языковой модели через OpenAI-совместимый API.</span></label>
+      </div>
+      <div class="card pad" style="margin-top:18px" id="liveBox">
+        <label for="s-provider" data-i18n="provider">Провайдер</label>
+        <select id="s-provider">
+          <option value="https://generativelanguage.googleapis.com/v1beta/openai|gemini-3.5-flash">Google Gemini</option>
+          <option value="https://api.openai.com/v1|gpt-4o-mini">OpenAI</option>
+          <option value="https://openrouter.ai/api/v1|openai/gpt-4o-mini">OpenRouter</option>
+          <option value="https://api.groq.com/openai/v1|llama-3.3-70b-versatile">Groq</option>
+          <option value="http://localhost:11434/v1|llama3.1">Ollama</option>
+          <option value="custom" data-i18n="other">Другой…</option>
+        </select>
+        <div class="row">
+          <div><label for="s-base">Base URL</label><input type="text" id="s-base"></div>
+          <div><label for="s-model">Model</label><input type="text" id="s-model"></div>
+        </div>
+        <label for="s-key" data-i18n="apiKey">API-ключ</label>
+        <input type="password" id="s-key" placeholder="sk-...">
+        <label for="s-temp"><span data-i18n="temperature">Температура:</span> <span id="s-temp-v"></span></label>
+        <input type="range" id="s-temp" min="0" max="1" step="0.1" style="width:100%">
+        <div style="display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap">
+          <button class="btn navy" id="saveSettings" data-i18n="saveSettings">Сохранить</button>
+          <button class="btn ghost" id="testConn" data-i18n="testConn">Проверить подключение</button>
+          <span id="testRes" class="muted"></span>
+        </div>
+        <div class="note" data-i18n-html="settingsNote">🔐 Ключ хранится в <b>localStorage</b> браузера.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<aside id="hood">
+  <div class="hh"><h3 data-i18n="hoodTitle">🔍 Под капотом</h3><button class="btn ghost sm" id="closeHood" data-i18n="close">Закрыть ✕</button></div>
+  <div class="hb" id="hoodBody"></div>
+</aside>
+
+<footer data-i18n-html="footer">Открытый учебный проект · <a href="https://github.com/yaticuz/school-pm-agents" id="repoLink" target="_blank">GitHub</a> · MIT</footer>
+
+<script src="i18n.js?v=4"></script>
+<script src="agents.js?v=4"></script>
+<script src="mock.js?v=4"></script>
+<script src="llm.js?v=4"></script>
+<script src="render.js?v=4"></script>
+<script src="html2pdf.bundle.min.js?v=4"></script>
+<script src="report.js?v=4"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>
+

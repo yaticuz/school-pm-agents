@@ -1,0 +1,16 @@
+Обновление GitHub Pages — итоговый PDF-отчёт
+
+1. https://github.com/yaticuz/school-pm-agents
+2. Add file → Upload files
+3. Перетащи из этой папки:
+   index.html, style.css,
+   i18n.js, agents.js, mock.js, llm.js, render.js, report.js,
+   html2pdf.bundle.min.js, app.js, README.md
+4. Commit changes
+5. Через 1–2 мин: https://yaticuz.github.io/school-pm-agents/
+6. На телефоне — жёсткое обновление без кэша
+
+Новое:
+- после запуска проекта онлайн виден сводный документ по этапам
+  (бриф, SMART, стейкхолдеры, Гант, бюджет, риски, устав)
+- в конце кнопка «Скачать PDF»
